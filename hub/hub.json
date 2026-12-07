@@ -5,7 +5,7 @@
       "name": "Meteor Heist",
       "path": "games/meteor-heist",
       "stage": "build",
-      "session": 0,
+      "session": 2,
       "sessions": 11,
       "universe_id": null,
       "test_place_id": null,
@@ -36,6 +36,30 @@
       "game": "meteor-heist",
       "agent": "qa",
       "text": "rojo build OK (Rojo 7.7.1), stylua OK; selene blocked here (no API dump access), runs in CI"
+    },
+    {
+      "ts": "2026-12-07 22:49 UTC",
+      "game": "meteor-heist",
+      "agent": "security-reviewer",
+      "text": "5 findings"
+    },
+    {
+      "ts": "2026-12-07 22:51 UTC",
+      "game": "meteor-heist",
+      "agent": "security-reviewer",
+      "text": "Re-check: 5/5 fixed; 1 new medium found and fixed (malformed nested fields)"
+    },
+    {
+      "ts": "2026-12-07 22:51 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "text": "S1: stylua OK, 13/13 Lune unit tests pass, rojo build OK; selene not runnable here (runs in CI)"
+    },
+    {
+      "ts": "2026-12-07 22:51 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "Session 1 built: 6 config modules (60 Cores), Format/WeightedRandom/Signal, DataService on ProfileStore"
     }
   ],
   "review": [
@@ -48,7 +72,17 @@
       "detail": "games/meteor-heist/docs/playtest-s0.md",
       "status": "waiting",
       "note": ""
+    },
+    {
+      "id": "R2",
+      "ts": "2026-12-07 22:51 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "title": "Playtest session 1",
+      "detail": "games/meteor-heist/docs/playtest-s1.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 2
+  "next_review_id": 3
 }

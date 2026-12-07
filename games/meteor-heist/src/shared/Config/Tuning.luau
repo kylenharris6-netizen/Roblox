@@ -1,0 +1,81 @@
+--!strict
+-- ReplicatedStorage > Shared > Config > Tuning [ModuleScript]
+-- Every gameplay number from the bible (section 1). Change numbers here, never inline in services.
+
+local Tuning = {
+	Server = {
+		MaxPlayers = 8,
+		PlotCount = 8,
+	},
+	Meteor = {
+		MajorIntervalSeconds = 240,
+		MajorWarningSeconds = 30,
+		MinorIntervalSeconds = 45,
+		-- Minor meteors roll rarity with this weight multiplier on Common and Uncommon (keeps them small).
+		MinorCommonBias = 2,
+		-- Seconds an uncracked meteor stays in the field before it fizzles.
+		DespawnSeconds = 120,
+		SlowMotionFinalSeconds = 3,
+	},
+	Crack = {
+		HoldSeconds = 3.0,
+		AutoCrackHoldSeconds = 1.5,
+		MaxDistance = 10,
+		-- If the player moves more than this many studs while holding, the crack cancels.
+		CancelMoveStuds = 2,
+	},
+	Carry = {
+		BaseWalkSpeed = 16,
+		SlowPercent = 0.35,
+		-- Each Strength level removes this much of the slow, down to MinSlowPercent.
+		StrengthSlowReductionPerLevel = 0.03,
+		MinSlowPercent = 0.08,
+		-- A dropped Core can be picked up by anyone after this delay.
+		DropPickupDelaySeconds = 0.75,
+		-- A dropped Core nobody picks up returns to the field as a meteor after this many seconds.
+		DropDespawnSeconds = 45,
+	},
+	Tackle = {
+		WindupSeconds = 1.5,
+		RangeStuds = 8,
+		RagdollSeconds = 2,
+		CooldownSeconds = 6,
+	},
+	Base = {
+		LockSeconds = 60,
+		LockRechargeSeconds = 90,
+		NewPlayerProtectionSeconds = 600,
+		ShieldDomeSeconds = 900,
+		StartingPedestals = 4,
+		MaxPedestals = 20,
+		StealHoldSeconds = 2,
+	},
+	Economy = {
+		IncomeTickSeconds = 1,
+		OfflineRate = 0.5,
+		OfflineCapHours = 8,
+		VipOfflineRate = 1,
+		VipOfflineCapHours = 24,
+		FriendBonusPerFriend = 0.10,
+		FriendBonusMax = 0.40,
+	},
+	Rebirth = {
+		BaseCost = 1000000,
+		CostGrowth = 2.5,
+		IncomeBonusPerRebirth = 0.25,
+		PedestalsPerRebirth = 1,
+	},
+	Luck = {
+		GroupRewardLuck = 1,
+		LuckPassMultiplier = 2,
+	},
+	Data = {
+		StoreName = "MeteorHeist_Player_v1",
+		PurchaseIdCacheSize = 100,
+		LoadKickMessage = "Your data could not load. Please rejoin.",
+		SessionEndKickMessage = "Your data was opened on another server. Please rejoin.",
+		OutdatedServerKickMessage = "This server is running an older version. Please rejoin to get a new server.",
+	},
+}
+
+return Tuning

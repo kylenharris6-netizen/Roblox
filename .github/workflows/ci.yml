@@ -10,13 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Install Rojo, Selene, StyLua
-        run: cargo install --locked rojo selene stylua
-      - name: Lint, format check and build every game
+      - name: Install Rojo, Selene, StyLua, Lune
+        run: cargo install --locked rojo selene stylua lune
+      - name: Lint, format check, unit tests and build for every game
         run: |
           set -e
           for dir in games/*/; do
             echo "::group::$dir"
-            (cd "$dir" && selene src && stylua --check src && rojo build default.project.json -o build.rbxlx)
+            (cd "$dir" && selene src && stylua --check src && { [ ! -f tests/run.luau ] || lune run tests/run.luau; } && rojo build default.project.json -o build.rbxlx)
             echo "::endgroup::"
           done
