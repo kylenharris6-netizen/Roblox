@@ -60,6 +60,18 @@
       "game": "meteor-heist",
       "agent": "lead",
       "text": "Session 1 built: 6 config modules (60 Cores), Format/WeightedRandom/Signal, DataService on ProfileStore"
+    },
+    {
+      "ts": "2026-12-07 23:58 UTC",
+      "game": "meteor-heist",
+      "agent": "you",
+      "text": "approved R1 (Playtest session 0)"
+    },
+    {
+      "ts": "2026-12-07 23:58 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "R1 (session 0 playtest) approved. Session 1 is built; its playtest R2 is waiting."
     }
   ],
   "review": [
@@ -70,8 +82,9 @@
       "agent": "qa",
       "title": "Playtest session 0",
       "detail": "games/meteor-heist/docs/playtest-s0.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub. Playtest run in Studio: all 3 steps behaved as expected.",
+      "decided": "2026-12-07 23:58 UTC"
     },
     {
       "id": "R2",
