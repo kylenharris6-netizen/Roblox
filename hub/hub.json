@@ -30,8 +30,25 @@
       "game": "studio",
       "agent": "researcher",
       "text": "Initial scan: Steal An Egg #2; steal-a-X reskins saturated"
+    },
+    {
+      "ts": "2026-12-07 21:16 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "text": "rojo build OK (Rojo 7.7.1), stylua OK; selene blocked here (no API dump access), runs in CI"
     }
   ],
-  "review": [],
-  "next_review_id": 1
+  "review": [
+    {
+      "id": "R1",
+      "ts": "2026-12-07 21:16 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "title": "Playtest session 0",
+      "detail": "games/meteor-heist/docs/playtest-s0.md",
+      "status": "waiting",
+      "note": ""
+    }
+  ],
+  "next_review_id": 2
 }
