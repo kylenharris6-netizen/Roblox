@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Rojo, Selene, StyLua
+        run: cargo install --locked rojo selene stylua
+      - name: Lint, format check and build every game
+        run: |
+          set -e
+          for dir in games/*/; do
+            echo "::group::$dir"
+            (cd "$dir" && selene src && stylua --check src && rojo build default.project.json -o build.rbxlx)
+            echo "::endgroup::"
+          done

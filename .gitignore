@@ -1,0 +1,5 @@
+games/*/build.rbxlx
+*.rbxl
+*.rbxlx
+roblox.yml
+__pycache__/

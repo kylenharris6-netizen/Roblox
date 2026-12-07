@@ -1,0 +1,37 @@
+{
+  "games": [
+    {
+      "id": "meteor-heist",
+      "name": "Meteor Heist",
+      "path": "games/meteor-heist",
+      "stage": "build",
+      "session": 0,
+      "sessions": 11,
+      "universe_id": null,
+      "test_place_id": null,
+      "live_place_id": null
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-12-07 21:15 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "Created Meteor Heist"
+    },
+    {
+      "ts": "2026-12-07 21:15 UTC",
+      "game": "meteor-heist",
+      "agent": "design-lead",
+      "text": "Bible v1 and roadmap committed"
+    },
+    {
+      "ts": "2026-12-07 21:15 UTC",
+      "game": "studio",
+      "agent": "researcher",
+      "text": "Initial scan: Steal An Egg #2; steal-a-X reskins saturated"
+    }
+  ],
+  "review": [],
+  "next_review_id": 1
+}
