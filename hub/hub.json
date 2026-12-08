@@ -15,7 +15,7 @@
       "id": "wobble-freight",
       "name": "Wobble Freight",
       "path": "games/wobble-freight",
-      "stage": "design",
+      "stage": "build",
       "session": 0,
       "sessions": 11,
       "universe_id": null,
@@ -101,6 +101,18 @@
       "game": "wobble-freight",
       "agent": "lead",
       "text": "Created Wobble Freight (co-op ragdoll delivery) from /new-game; bible v1 and roadmap written, R3 waiting for approval"
+    },
+    {
+      "ts": "2026-12-08 02:40 UTC",
+      "game": "wobble-freight",
+      "agent": "you",
+      "text": "approved R3 (Approve bible)"
+    },
+    {
+      "ts": "2026-12-08 02:41 UTC",
+      "game": "wobble-freight",
+      "agent": "lead",
+      "text": "Bible approved in the Agent Hub; stage set to build"
     }
   ],
   "review": [
@@ -133,8 +145,9 @@
       "agent": "design-lead",
       "title": "Approve bible",
       "detail": "games/wobble-freight/docs/bible.md. Check additions: Gems currency, Grand Order hourly goal, ClipService, 749 R$ crate Rare guarantee; prices are first-draft until session 10",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 02:40 UTC"
     }
   ],
   "next_review_id": 4
