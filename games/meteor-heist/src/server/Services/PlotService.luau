@@ -38,6 +38,8 @@ local plots: { PlotState } = {}
 local plotByPlayer: { [Player]: PlotState } = {}
 local pools: { [Player]: number } = {}
 local lastCollect: { [Player]: number } = {}
+-- Lock recharge deadline per UserId, kept after a player leaves so rejoining cannot skip the recharge.
+local lockReadyByUser: { [number]: number } = {}
 
 local PlotService = {
 	Priority = 10,
@@ -150,6 +152,9 @@ local function startLock(plot: PlotState)
 	plot.model:SetAttribute("LockedUntil", lockedUntil)
 	plot.model:SetAttribute("LockReadyAt", readyAt)
 	plot.prompt.Enabled = false
+	if plot.owner then
+		lockReadyByUser[plot.owner.UserId] = readyAt
+	end
 
 	task.delay(Tuning.Base.LockSeconds, function()
 		if plot.lockToken ~= token then
@@ -231,14 +236,12 @@ local function placeCharacter(plot: PlotState, character: Model)
 	character:PivotTo(plot.spawn.CFrame + Vector3.new(0, 4, 0))
 	setCharacterGroup(character, MapBuilder.ownerGroup(plot.id))
 	-- Accessories and tools that arrive later get the owner's group too.
-	table.insert(
-		plot.characterConnections,
-		character.DescendantAdded:Connect(function(descendant: Instance)
-			if descendant:IsA("BasePart") then
-				descendant.CollisionGroup = MapBuilder.ownerGroup(plot.id)
-			end
-		end)
-	)
+	-- Dies with the character, so nothing needs tracking.
+	character.DescendantAdded:Connect(function(descendant: Instance)
+		if descendant:IsA("BasePart") and plot.owner ~= nil then
+			descendant.CollisionGroup = MapBuilder.ownerGroup(plot.id)
+		end
+	end)
 end
 
 local function watchCharacter(plot: PlotState, player: Player)
@@ -285,6 +288,17 @@ local function assignPlot(player: Player, data: DataService.Data)
 	plot.spawn.Enabled = true
 	player.RespawnLocation = plot.spawn
 	resetLock(plot)
+	local savedReadyAt = lockReadyByUser[player.UserId]
+	if savedReadyAt ~= nil and savedReadyAt > workspace:GetServerTimeNow() then
+		plot.model:SetAttribute("LockReadyAt", savedReadyAt)
+		plot.prompt.Enabled = false
+		local token = plot.lockToken
+		task.delay(savedReadyAt - workspace:GetServerTimeNow(), function()
+			if plot.lockToken == token then
+				plot.prompt.Enabled = plot.owner ~= nil
+			end
+		end)
+	end
 	showPedestals(plot, MapLayout.pedestalCount(data.Rebirths, false))
 	showPlacedCores(plot, data)
 	showPool(plot, pools[player] or 0)
@@ -336,7 +350,7 @@ end
 -- Income goes into an uncollected pool; the player collects it on the collector pad.
 function PlotService.addToPool(player: Player, amount: number): boolean
 	local plot = plotByPlayer[player]
-	if plot == nil or not isFinitePositive(amount) then
+	if plot == nil or not isFinitePositive(amount) or not DataService.isLoaded(player) then
 		return false
 	end
 	local pool = math.min((pools[player] or 0) + amount, MAX_POOL)
@@ -350,6 +364,39 @@ function PlotService.getPool(player: Player): number
 end
 
 -- Lifecycle ----------------------------------------------------------------------------------
+
+-- Players without a base always respawn at the lobby, never at a random base spawn.
+local function setLobbyRespawn(player: Player)
+	local lobby = workspace:FindFirstChild(MapBuilder.MapName) and workspace[MapBuilder.MapName]:FindFirstChild("LobbySpawn")
+	if lobby and lobby:IsA("SpawnLocation") and plotByPlayer[player] == nil then
+		player.RespawnLocation = lobby
+	end
+end
+
+-- Moves every non-owner standing inside a locked base to the lobby. The barrier alone cannot stop an exploiter
+-- who noclips, so the server enforces it with positions. Future steal paths must also check LockedUntil themselves.
+local function ejectIntruders()
+	local now = workspace:GetServerTimeNow()
+	local half = Tuning.Plot.Size / 2
+	for _, plot in plots do
+		local lockedUntil = plot.model:GetAttribute("LockedUntil")
+		if type(lockedUntil) == "number" and lockedUntil > now then
+			local frame = plot.model:GetPivot()
+			for _, player in Players:GetPlayers() do
+				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+				if player ~= plot.owner and root and root:IsA("BasePart") then
+					local offset = frame:PointToObjectSpace(root.Position)
+					if math.abs(offset.X) <= half and math.abs(offset.Z) <= half and offset.Y <= Tuning.Plot.WallHeight + 10 then
+						local lobby = workspace[MapBuilder.MapName]:FindFirstChild("LobbySpawn") :: BasePart?
+						if lobby then
+							player.Character:PivotTo(lobby.CFrame + Vector3.new(0, 4, 0))
+						end
+					end
+				end
+			end
+		end
+	end
+end
 
 function PlotService.Init()
 	MapBuilder.ensureCollisionGroups()
@@ -390,9 +437,19 @@ function PlotService.Init()
 	end)
 
 	Players.PlayerRemoving:Connect(releasePlot)
+	Players.PlayerAdded:Connect(setLobbyRespawn)
+	for _, player in Players:GetPlayers() do
+		setLobbyRespawn(player)
+	end
 end
 
 function PlotService.Start()
+	task.spawn(function()
+		while true do
+			task.wait(Tuning.Plot.EjectIntervalSeconds)
+			ejectIntruders()
+		end
+	end)
 	-- Players whose data loaded before this service started.
 	for _, player in Players:GetPlayers() do
 		local data = DataService.getData(player)

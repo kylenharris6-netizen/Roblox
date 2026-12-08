@@ -78,6 +78,8 @@ local Tuning = {
 		-- Server-side distance limits (studs, measured on the server) for the Lock button and the collector pad.
 		LockMaxDistance = 16,
 		CollectDebounceSeconds = 0.25,
+		-- How often the server moves non-owners out of a locked base.
+		EjectIntervalSeconds = 0.25,
 	},
 	Economy = {
 		IncomeTickSeconds = 1,
