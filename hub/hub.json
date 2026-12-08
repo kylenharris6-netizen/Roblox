@@ -96,6 +96,12 @@
       "game": "studio",
       "agent": "researcher",
       "text": "Niche scan: ragdoll/physics party and fighting are rising; brainrot steal clones saturated"
+    },
+    {
+      "ts": "2026-12-08 02:40 UTC",
+      "game": "meteor-heist",
+      "agent": "you",
+      "text": "approved R3 (Playtest session 2)"
     }
   ],
   "review": [
@@ -128,8 +134,9 @@
       "agent": "qa",
       "title": "Playtest session 2",
       "detail": "games/meteor-heist/docs/playtest-s2.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 02:40 UTC"
     },
     {
       "id": "R4",

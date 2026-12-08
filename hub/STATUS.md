@@ -1,12 +1,11 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 00:40 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 02:40 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (3)
+## Needs you (2)
 
 | ID | Game | From | Item | Detail |
 |---|---|---|---|---|
-| R3 | meteor-heist | qa | Playtest session 2 | games/meteor-heist/docs/playtest-s2.md |
 | R4 | studio | researcher | Pitch: Ragdoll Relay | Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization |
 | R5 | studio | researcher | Pitch: Long Haul Co-op | Co-op escape journey on a vehicle through escalating hazards, persistent upgrades |
 
@@ -20,6 +19,7 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## What's happening
 
+- `2026-12-08 02:40 UTC` **you** · meteor-heist: approved R3 (Playtest session 2)
 - `2026-12-08 00:40 UTC` **researcher** · studio: Niche scan: ragdoll/physics party and fighting are rising; brainrot steal clones saturated
 - `2026-12-08 00:39 UTC` **lead** · meteor-heist: R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting.
 - `2026-12-08 00:39 UTC` **security-reviewer** · meteor-heist: session 2: first review 6 findings (2 high), all fixed; re-review found 0 critical/high, 1 medium fixed
@@ -37,5 +37,6 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## Recent decisions
 
+- R3 **approved** · meteor-heist · Playtest session 2: Approved in the Agent Hub
 - R2 **approved** · meteor-heist · Playtest session 1: Approved in the Agent Hub
 - R1 **approved** · meteor-heist · Playtest session 0: Approved in the Agent Hub. Playtest run in Studio: all 3 steps behaved as expected.
