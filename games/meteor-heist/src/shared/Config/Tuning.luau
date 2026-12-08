@@ -50,6 +50,35 @@ local Tuning = {
 		MaxPedestals = 20,
 		StealHoldSeconds = 2,
 	},
+	Map = {
+		-- Terrain disc and the central Crater Field (a spherical bowl carved into the disc).
+		DiscRadius = 300,
+		DiscDepth = 40,
+		CraterBallRadius = 55,
+		CraterBallCenterY = 30,
+		-- Radius of the flat-enough meteor landing area inside the bowl.
+		MeteorZoneRadius = 32,
+		MeteorZoneCount = 6,
+		CrystalCount = 48,
+		CrystalSeed = 20261207,
+		-- The 8 bases sit on a ring of this radius around the Crater Field.
+		RingRadius = 170,
+		LobbyRadius = 235,
+		LobbyAngleDegrees = 22.5,
+	},
+	Plot = {
+		-- Base footprint (studs) and wall height. Local -Z faces the Crater Field.
+		Size = 56,
+		WallHeight = 14,
+		PedestalColumns = 5,
+		PedestalSpacing = 8,
+		-- The Lock recharge counts from the moment the lock ends (60 s locked, then 90 s until it can be used again).
+		LockPromptHoldSeconds = 0.3,
+		LockPromptDistance = 10,
+		-- Server-side distance limits (studs, measured on the server) for the Lock button and the collector pad.
+		LockMaxDistance = 16,
+		CollectDebounceSeconds = 0.25,
+	},
 	Economy = {
 		IncomeTickSeconds = 1,
 		OfflineRate = 0.5,

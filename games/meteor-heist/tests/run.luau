@@ -10,6 +10,7 @@ local CoreCatalog = H.require("src/shared/Config/CoreCatalog")
 local Upgrades = H.require("src/shared/Config/Upgrades")
 local Products = H.require("src/shared/Config/Products")
 local Tuning = H.require("src/shared/Config/Tuning")
+local MapLayout = H.require("src/shared/Config/MapLayout")
 local Format = H.require("src/shared/Util/Format")
 local WeightedRandom = H.require("src/shared/Util/WeightedRandom")
 
@@ -147,6 +148,44 @@ test("mutation roll rates track their 1-in-N odds", function()
 		end
 	end
 	assert(solar / 20000 > 0.05, "solar flare should make Solar common")
+end)
+
+print("MapLayout")
+test("8 bases sit on the ring, evenly spaced, none overlapping", function()
+	local centers = {}
+	for i = 1, Tuning.Server.PlotCount do
+		local x, z = MapLayout.plotCenter(i)
+		near(math.sqrt(x * x + z * z), Tuning.Map.RingRadius, 1e-6, "ring radius " .. i)
+		centers[i] = { x, z }
+	end
+	for i = 1, #centers do
+		for j = i + 1, #centers do
+			local dx, dz = centers[i][1] - centers[j][1], centers[i][2] - centers[j][2]
+			assert(math.sqrt(dx * dx + dz * dz) > Tuning.Plot.Size, "bases " .. i .. " and " .. j .. " overlap")
+		end
+	end
+end)
+
+test("every pedestal slot fits inside the base and none overlap the furniture", function()
+	local half = Tuning.Plot.Size / 2 - 4
+	local seen = {}
+	for slot = 1, Tuning.Base.MaxPedestals do
+		local x, z = MapLayout.pedestalLocal(slot)
+		assert(math.abs(x) <= half and math.abs(z) <= half, "slot " .. slot .. " outside the floor")
+		local key = x .. "," .. z
+		assert(not seen[key], "slot " .. slot .. " duplicates another")
+		seen[key] = true
+		for name, f in MapLayout.Furniture do
+			assert(math.abs(x - f.x) > 5 or math.abs(z - f.z) > 5, "slot " .. slot .. " overlaps " .. name)
+		end
+	end
+end)
+
+test("pedestal count starts at 4, grows per rebirth, VIP adds one, capped at 20", function()
+	eq(MapLayout.pedestalCount(0, false), 4, "start")
+	eq(MapLayout.pedestalCount(0, true), 5, "vip")
+	eq(MapLayout.pedestalCount(3, false), 7, "3 rebirths")
+	eq(MapLayout.pedestalCount(500, true), 20, "cap")
 end)
 
 H.finish()
