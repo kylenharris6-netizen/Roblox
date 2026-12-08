@@ -365,9 +365,14 @@ end
 
 -- Lifecycle ----------------------------------------------------------------------------------
 
+local function findLobby(): Instance?
+	local map = workspace:FindFirstChild(MapBuilder.MapName)
+	return if map then map:FindFirstChild("LobbySpawn") else nil
+end
+
 -- Players without a base always respawn at the lobby, never at a random base spawn.
 local function setLobbyRespawn(player: Player)
-	local lobby = workspace:FindFirstChild(MapBuilder.MapName) and workspace[MapBuilder.MapName]:FindFirstChild("LobbySpawn")
+	local lobby = findLobby()
 	if lobby and lobby:IsA("SpawnLocation") and plotByPlayer[player] == nil then
 		player.RespawnLocation = lobby
 	end
@@ -383,13 +388,14 @@ local function ejectIntruders()
 		if type(lockedUntil) == "number" and lockedUntil > now then
 			local frame = plot.model:GetPivot()
 			for _, player in Players:GetPlayers() do
-				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-				if player ~= plot.owner and root and root:IsA("BasePart") then
+				local character = player.Character
+				local root = character and character:FindFirstChild("HumanoidRootPart")
+				if character and player ~= plot.owner and root and root:IsA("BasePart") then
 					local offset = frame:PointToObjectSpace(root.Position)
 					if math.abs(offset.X) <= half and math.abs(offset.Z) <= half and offset.Y <= Tuning.Plot.WallHeight + 10 then
-						local lobby = workspace[MapBuilder.MapName]:FindFirstChild("LobbySpawn") :: BasePart?
-						if lobby then
-							player.Character:PivotTo(lobby.CFrame + Vector3.new(0, 4, 0))
+						local lobby = findLobby()
+						if lobby and lobby:IsA("BasePart") then
+							character:PivotTo(lobby.CFrame + Vector3.new(0, 4, 0))
 						end
 					end
 				end
@@ -447,7 +453,10 @@ function PlotService.Start()
 	task.spawn(function()
 		while true do
 			task.wait(Tuning.Plot.EjectIntervalSeconds)
-			ejectIntruders()
+			local ok, err = pcall(ejectIntruders)
+			if not ok then
+				warn(`PlotService: eject check failed: {err}`)
+			end
 		end
 	end)
 	-- Players whose data loaded before this service started.

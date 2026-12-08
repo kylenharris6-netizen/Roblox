@@ -1,19 +1,25 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 00:28 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 00:39 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (0)
+## Needs you (1)
 
-All clear.
+| ID | Game | From | Item | Detail |
+|---|---|---|---|---|
+| R3 | meteor-heist | qa | Playtest session 2 | games/meteor-heist/docs/playtest-s2.md |
+
+Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
 ## Games
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
-| [Meteor Heist](../games/meteor-heist) | build | 2/11 | not set | not set |
+| [Meteor Heist](../games/meteor-heist) | build | 3/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 00:39 UTC` **lead** · meteor-heist: R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting.
+- `2026-12-08 00:39 UTC` **security-reviewer** · meteor-heist: session 2: first review 6 findings (2 high), all fixed; re-review found 0 critical/high, 1 medium fixed
 - `2026-12-08 00:28 UTC` **you** · meteor-heist: approved R2 (Playtest session 1)
 - `2026-12-07 23:58 UTC` **lead** · meteor-heist: R1 (session 0 playtest) approved. Session 1 is built; its playtest R2 is waiting.
 - `2026-12-07 23:58 UTC` **you** · meteor-heist: approved R1 (Playtest session 0)

@@ -5,7 +5,7 @@
       "name": "Meteor Heist",
       "path": "games/meteor-heist",
       "stage": "build",
-      "session": 2,
+      "session": 3,
       "sessions": 11,
       "universe_id": null,
       "test_place_id": null,
@@ -78,6 +78,18 @@
       "game": "meteor-heist",
       "agent": "you",
       "text": "approved R2 (Playtest session 1)"
+    },
+    {
+      "ts": "2026-12-08 00:39 UTC",
+      "game": "meteor-heist",
+      "agent": "security-reviewer",
+      "text": "session 2: first review 6 findings (2 high), all fixed; re-review found 0 critical/high, 1 medium fixed"
+    },
+    {
+      "ts": "2026-12-08 00:39 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting."
     }
   ],
   "review": [
@@ -102,7 +114,17 @@
       "status": "approved",
       "note": "Approved in the Agent Hub",
       "decided": "2026-12-08 00:28 UTC"
+    },
+    {
+      "id": "R3",
+      "ts": "2026-12-08 00:39 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "title": "Playtest session 2",
+      "detail": "games/meteor-heist/docs/playtest-s2.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 3
+  "next_review_id": 4
 }
