@@ -72,6 +72,12 @@
       "game": "meteor-heist",
       "agent": "lead",
       "text": "R1 (session 0 playtest) approved. Session 1 is built; its playtest R2 is waiting."
+    },
+    {
+      "ts": "2026-12-08 00:28 UTC",
+      "game": "meteor-heist",
+      "agent": "you",
+      "text": "approved R2 (Playtest session 1)"
     }
   ],
   "review": [
@@ -93,8 +99,9 @@
       "agent": "qa",
       "title": "Playtest session 1",
       "detail": "games/meteor-heist/docs/playtest-s1.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 00:28 UTC"
     }
   ],
   "next_review_id": 3
