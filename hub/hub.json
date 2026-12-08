@@ -205,7 +205,17 @@
       "status": "approved",
       "note": "Approved in the Agent Hub",
       "decided": "2026-12-08 02:41 UTC"
+    },
+    {
+      "id": "R6",
+      "ts": "2026-12-08 02:42 UTC",
+      "game": "ragdoll-relay",
+      "agent": "design-lead",
+      "title": "Approve bible",
+      "detail": "games/ragdoll-relay/docs/bible.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 6
+  "next_review_id": 7
 }

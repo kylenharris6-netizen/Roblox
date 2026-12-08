@@ -1,10 +1,14 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 02:41 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 02:43 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (0)
+## Needs you (1)
 
-All clear.
+| ID | Game | From | Item | Detail |
+|---|---|---|---|---|
+| R6 | ragdoll-relay | design-lead | Approve bible | games/ragdoll-relay/docs/bible.md |
+
+Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
 ## Games
 
