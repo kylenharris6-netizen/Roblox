@@ -10,6 +10,28 @@
       "universe_id": null,
       "test_place_id": null,
       "live_place_id": null
+    },
+    {
+      "id": "ragdoll-relay",
+      "name": "Ragdoll Relay",
+      "path": "games/ragdoll-relay",
+      "stage": "design",
+      "session": 0,
+      "sessions": 11,
+      "universe_id": null,
+      "test_place_id": null,
+      "live_place_id": null
+    },
+    {
+      "id": "long-haul",
+      "name": "Long Haul",
+      "path": "games/long-haul",
+      "stage": "design",
+      "session": 0,
+      "sessions": 11,
+      "universe_id": null,
+      "test_place_id": null,
+      "live_place_id": null
     }
   ],
   "events": [
@@ -102,6 +124,30 @@
       "game": "meteor-heist",
       "agent": "you",
       "text": "approved R3 (Playtest session 2)"
+    },
+    {
+      "ts": "2026-12-08 02:41 UTC",
+      "game": "studio",
+      "agent": "you",
+      "text": "approved R4 (Pitch: Ragdoll Relay)"
+    },
+    {
+      "ts": "2026-12-08 02:41 UTC",
+      "game": "studio",
+      "agent": "you",
+      "text": "approved R5 (Pitch: Long Haul Co-op)"
+    },
+    {
+      "ts": "2026-12-08 02:41 UTC",
+      "game": "ragdoll-relay",
+      "agent": "lead",
+      "text": "Created Ragdoll Relay"
+    },
+    {
+      "ts": "2026-12-08 02:41 UTC",
+      "game": "long-haul",
+      "agent": "lead",
+      "text": "Created Long Haul"
     }
   ],
   "review": [
@@ -145,8 +191,9 @@
       "agent": "researcher",
       "title": "Pitch: Ragdoll Relay",
       "detail": "Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 02:41 UTC"
     },
     {
       "id": "R5",
@@ -155,8 +202,9 @@
       "agent": "researcher",
       "title": "Pitch: Long Haul Co-op",
       "detail": "Co-op escape journey on a vehicle through escalating hazards, persistent upgrades",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 02:41 UTC"
     }
   ],
   "next_review_id": 6

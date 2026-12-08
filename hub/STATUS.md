@@ -1,24 +1,25 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 02:40 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 02:41 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (2)
+## Needs you (0)
 
-| ID | Game | From | Item | Detail |
-|---|---|---|---|---|
-| R4 | studio | researcher | Pitch: Ragdoll Relay | Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization |
-| R5 | studio | researcher | Pitch: Long Haul Co-op | Co-op escape journey on a vehicle through escalating hazards, persistent upgrades |
-
-Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
+All clear.
 
 ## Games
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
 | [Meteor Heist](../games/meteor-heist) | build | 3/11 | not set | not set |
+| [Ragdoll Relay](../games/ragdoll-relay) | design | 0/11 | not set | not set |
+| [Long Haul](../games/long-haul) | design | 0/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 02:41 UTC` **lead** · long-haul: Created Long Haul
+- `2026-12-08 02:41 UTC` **lead** · ragdoll-relay: Created Ragdoll Relay
+- `2026-12-08 02:41 UTC` **you** · studio: approved R5 (Pitch: Long Haul Co-op)
+- `2026-12-08 02:41 UTC` **you** · studio: approved R4 (Pitch: Ragdoll Relay)
 - `2026-12-08 02:40 UTC` **you** · meteor-heist: approved R3 (Playtest session 2)
 - `2026-12-08 00:40 UTC` **researcher** · studio: Niche scan: ragdoll/physics party and fighting are rising; brainrot steal clones saturated
 - `2026-12-08 00:39 UTC` **lead** · meteor-heist: R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting.
@@ -37,6 +38,8 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## Recent decisions
 
+- R5 **approved** · studio · Pitch: Long Haul Co-op: Approved in the Agent Hub
+- R4 **approved** · studio · Pitch: Ragdoll Relay: Approved in the Agent Hub
 - R3 **approved** · meteor-heist · Playtest session 2: Approved in the Agent Hub
 - R2 **approved** · meteor-heist · Playtest session 1: Approved in the Agent Hub
 - R1 **approved** · meteor-heist · Playtest session 0: Approved in the Agent Hub. Playtest run in Studio: all 3 steps behaved as expected.
