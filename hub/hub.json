@@ -90,6 +90,12 @@
       "game": "meteor-heist",
       "agent": "lead",
       "text": "R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting."
+    },
+    {
+      "ts": "2026-12-08 00:40 UTC",
+      "game": "studio",
+      "agent": "researcher",
+      "text": "Niche scan: ragdoll/physics party and fighting are rising; brainrot steal clones saturated"
     }
   ],
   "review": [
@@ -124,7 +130,27 @@
       "detail": "games/meteor-heist/docs/playtest-s2.md",
       "status": "waiting",
       "note": ""
+    },
+    {
+      "id": "R4",
+      "ts": "2026-12-08 00:40 UTC",
+      "game": "studio",
+      "agent": "researcher",
+      "title": "Pitch: Ragdoll Relay",
+      "detail": "Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization",
+      "status": "waiting",
+      "note": ""
+    },
+    {
+      "id": "R5",
+      "ts": "2026-12-08 00:40 UTC",
+      "game": "studio",
+      "agent": "researcher",
+      "title": "Pitch: Long Haul Co-op",
+      "detail": "Co-op escape journey on a vehicle through escalating hazards, persistent upgrades",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 4
+  "next_review_id": 6
 }
