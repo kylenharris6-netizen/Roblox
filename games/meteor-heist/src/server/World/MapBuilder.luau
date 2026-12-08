@@ -128,9 +128,9 @@ end
 
 local function buildLighting()
 	Lighting.ClockTime = 0
-	Lighting.Brightness = 1.4
-	Lighting.Ambient = Color3.fromRGB(70, 50, 120)
-	Lighting.OutdoorAmbient = Color3.fromRGB(90, 70, 150)
+	Lighting.Brightness = 2.6
+	Lighting.Ambient = Color3.fromRGB(135, 115, 195)
+	Lighting.OutdoorAmbient = Color3.fromRGB(160, 140, 220)
 	Lighting.ColorShift_Top = Color3.fromRGB(120, 80, 255)
 	Lighting.EnvironmentDiffuseScale = 0.6
 	Lighting.EnvironmentSpecularScale = 0.6

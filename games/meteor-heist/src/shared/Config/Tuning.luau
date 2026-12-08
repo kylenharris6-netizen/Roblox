@@ -16,6 +16,17 @@ local Tuning = {
 		-- Seconds an uncracked meteor stays in the field before it fizzles.
 		DespawnSeconds = 120,
 		SlowMotionFinalSeconds = 3,
+		-- The first major meteor warns this many seconds after the server starts (then every MajorIntervalSeconds).
+		FirstMajorDelaySeconds = 20,
+		-- Minor meteors warn briefly; the landing marker is shown for this long.
+		MinorWarningSeconds = 8,
+		-- The falling rock takes this long from the sky to the ground.
+		FallSeconds = 2.5,
+		SkyHeight = 260,
+		-- At most this many meteors (landing or waiting to be cracked) exist at once.
+		MaxActive = 6,
+		-- Players beyond this distance (studs) from an impact feel no camera shake.
+		ShakeRadius = 260,
 	},
 	Crack = {
 		HoldSeconds = 3.0,

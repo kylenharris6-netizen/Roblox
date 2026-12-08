@@ -13,6 +13,7 @@ local Tuning = H.require("src/shared/Config/Tuning")
 local MapLayout = H.require("src/shared/Config/MapLayout")
 local Format = H.require("src/shared/Util/Format")
 local WeightedRandom = H.require("src/shared/Util/WeightedRandom")
+local MeteorText = H.require("src/shared/Util/MeteorText")
 
 print("Config")
 test("rarity weights sum to 100 and orders ascend 1..7", function()
@@ -186,6 +187,32 @@ test("pedestal count starts at 4, grows per rebirth, VIP adds one, capped at 20"
 	eq(MapLayout.pedestalCount(0, true), 5, "vip")
 	eq(MapLayout.pedestalCount(3, false), 7, "3 rebirths")
 	eq(MapLayout.pedestalCount(500, true), 20, "cap")
+end)
+
+print("Meteor text and timing")
+test("warning banner matches the bible's wording and rounds the countdown up", function()
+	eq(MeteorText.banner("Mythic", 30), "⚠️ MYTHIC METEOR INBOUND, 0:30", "banner at 30s")
+	eq(MeteorText.banner("Rare", 29.2), "⚠️ RARE METEOR INBOUND, 0:30", "rounds up")
+	eq(MeteorText.banner("Common", -4), "⚠️ COMMON METEOR INBOUND, 0:00", "never negative")
+end)
+
+test("announcement names the mutation only when there is one", function()
+	eq(MeteorText.announce("Ana", "Nebula Heart", "Mythic", "Normal"), "Ana cracked Nebula Heart (Mythic)!", "normal")
+	eq(MeteorText.announce("Ana", "Nebula Heart", "Mythic", "Golden"), "Ana cracked Nebula Heart (Golden Mythic)!", "golden")
+end)
+
+test("meteor timing leaves room for the fall and the warning", function()
+	assert(Tuning.Meteor.FallSeconds < Tuning.Meteor.MinorWarningSeconds, "fall must fit in the minor warning")
+	assert(Tuning.Meteor.FallSeconds < Tuning.Meteor.MajorWarningSeconds, "fall must fit in the major warning")
+	assert(Tuning.Meteor.MajorWarningSeconds < Tuning.Meteor.MajorIntervalSeconds, "warning shorter than the cycle")
+	assert(Tuning.Meteor.DespawnSeconds > Tuning.Crack.HoldSeconds, "meteor outlives a crack")
+end)
+
+test("only Mythic and above announce and crack instantly", function()
+	for _, r in Rarities.List do
+		eq(r.Announce, r.Order >= 6, r.Name .. " announce")
+		eq(r.InstantCrack, r.Order >= 6, r.Name .. " instant crack")
+	end
 end)
 
 H.finish()

@@ -1,13 +1,14 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 02:40 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 02:48 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (2)
+## Needs you (3)
 
 | ID | Game | From | Item | Detail |
 |---|---|---|---|---|
 | R4 | studio | researcher | Pitch: Ragdoll Relay | Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization |
 | R5 | studio | researcher | Pitch: Long Haul Co-op | Co-op escape journey on a vehicle through escalating hazards, persistent upgrades |
+| R6 | meteor-heist | qa | Playtest session 3 | games/meteor-heist/docs/playtest-s3.md |
 
 Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
@@ -15,10 +16,13 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
-| [Meteor Heist](../games/meteor-heist) | build | 3/11 | not set | not set |
+| [Meteor Heist](../games/meteor-heist) | build | 4/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 02:48 UTC` **lead** · meteor-heist: Session 3 built: MeteorService, CoreBuilder, meteor banner, impact VFX, brighter lighting
+- `2026-12-08 02:48 UTC` **qa** · meteor-heist: stylua --check ok, lune tests 20 passed, rojo build ok; selene could not run (no network for std lib)
+- `2026-12-08 02:48 UTC` **security-reviewer** · meteor-heist: 4 findings (0 critical/high), all fixed: crack failure cleanup, instant-crack arm delay, hold tolerance, stale warnings
 - `2026-12-08 02:40 UTC` **you** · meteor-heist: approved R3 (Playtest session 2)
 - `2026-12-08 00:40 UTC` **researcher** · studio: Niche scan: ragdoll/physics party and fighting are rising; brainrot steal clones saturated
 - `2026-12-08 00:39 UTC` **lead** · meteor-heist: R2 approved. Session 2 built (MapBuilder, PlotService, MapLayout); playtest R3 waiting.

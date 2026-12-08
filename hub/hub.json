@@ -5,7 +5,7 @@
       "name": "Meteor Heist",
       "path": "games/meteor-heist",
       "stage": "build",
-      "session": 3,
+      "session": 4,
       "sessions": 11,
       "universe_id": null,
       "test_place_id": null,
@@ -102,6 +102,24 @@
       "game": "meteor-heist",
       "agent": "you",
       "text": "approved R3 (Playtest session 2)"
+    },
+    {
+      "ts": "2026-12-08 02:48 UTC",
+      "game": "meteor-heist",
+      "agent": "security-reviewer",
+      "text": "4 findings (0 critical/high), all fixed: crack failure cleanup, instant-crack arm delay, hold tolerance, stale warnings"
+    },
+    {
+      "ts": "2026-12-08 02:48 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "text": "stylua --check ok, lune tests 20 passed, rojo build ok; selene could not run (no network for std lib)"
+    },
+    {
+      "ts": "2026-12-08 02:48 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "Session 3 built: MeteorService, CoreBuilder, meteor banner, impact VFX, brighter lighting"
     }
   ],
   "review": [
@@ -157,7 +175,17 @@
       "detail": "Co-op escape journey on a vehicle through escalating hazards, persistent upgrades",
       "status": "waiting",
       "note": ""
+    },
+    {
+      "id": "R6",
+      "ts": "2026-12-08 02:48 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "title": "Playtest session 3",
+      "detail": "games/meteor-heist/docs/playtest-s3.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 6
+  "next_review_id": 7
 }
