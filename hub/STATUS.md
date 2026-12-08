@@ -2,11 +2,12 @@
 
 _Generated 2026-12-08 02:43 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (1)
+## Needs you (2)
 
 | ID | Game | From | Item | Detail |
 |---|---|---|---|---|
 | R6 | ragdoll-relay | design-lead | Approve bible | games/ragdoll-relay/docs/bible.md |
+| R7 | long-haul | design-lead | Approve bible | games/long-haul/docs/bible.md |
 
 Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
@@ -20,6 +21,8 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## What's happening
 
+- `2026-12-08 02:43 UTC` **lead** · long-haul: Pitch approved; game scaffolded, bible v1 written
+- `2026-12-08 02:43 UTC` **lead** · ragdoll-relay: Pitch approved; game scaffolded, bible v1 written
 - `2026-12-08 02:41 UTC` **lead** · long-haul: Created Long Haul
 - `2026-12-08 02:41 UTC` **lead** · ragdoll-relay: Created Ragdoll Relay
 - `2026-12-08 02:41 UTC` **you** · studio: approved R5 (Pitch: Long Haul Co-op)

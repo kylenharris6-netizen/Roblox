@@ -148,6 +148,18 @@
       "game": "long-haul",
       "agent": "lead",
       "text": "Created Long Haul"
+    },
+    {
+      "ts": "2026-12-08 02:43 UTC",
+      "game": "ragdoll-relay",
+      "agent": "lead",
+      "text": "Pitch approved; game scaffolded, bible v1 written"
+    },
+    {
+      "ts": "2026-12-08 02:43 UTC",
+      "game": "long-haul",
+      "agent": "lead",
+      "text": "Pitch approved; game scaffolded, bible v1 written"
     }
   ],
   "review": [
@@ -215,7 +227,17 @@
       "detail": "games/ragdoll-relay/docs/bible.md",
       "status": "waiting",
       "note": ""
+    },
+    {
+      "id": "R7",
+      "ts": "2026-12-08 02:43 UTC",
+      "game": "long-haul",
+      "agent": "design-lead",
+      "title": "Approve bible",
+      "detail": "games/long-haul/docs/bible.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 7
+  "next_review_id": 8
 }
