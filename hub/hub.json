@@ -120,6 +120,18 @@
       "game": "meteor-heist",
       "agent": "lead",
       "text": "Session 3 built: MeteorService, CoreBuilder, meteor banner, impact VFX, brighter lighting"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "meteor-heist",
+      "agent": "you",
+      "text": "approved R6 (Playtest session 3)"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "Playtest session 3 approved (R6)"
     }
   ],
   "review": [
@@ -183,8 +195,9 @@
       "agent": "qa",
       "title": "Playtest session 3",
       "detail": "games/meteor-heist/docs/playtest-s3.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 03:35 UTC"
     }
   ],
   "next_review_id": 7

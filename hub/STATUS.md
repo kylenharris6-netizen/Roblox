@@ -1,14 +1,13 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 02:48 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 03:35 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (3)
+## Needs you (2)
 
 | ID | Game | From | Item | Detail |
 |---|---|---|---|---|
 | R4 | studio | researcher | Pitch: Ragdoll Relay | Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization |
 | R5 | studio | researcher | Pitch: Long Haul Co-op | Co-op escape journey on a vehicle through escalating hazards, persistent upgrades |
-| R6 | meteor-heist | qa | Playtest session 3 | games/meteor-heist/docs/playtest-s3.md |
 
 Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
@@ -20,6 +19,8 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## What's happening
 
+- `2026-12-08 03:35 UTC` **lead** · meteor-heist: Playtest session 3 approved (R6)
+- `2026-12-08 03:35 UTC` **you** · meteor-heist: approved R6 (Playtest session 3)
 - `2026-12-08 02:48 UTC` **lead** · meteor-heist: Session 3 built: MeteorService, CoreBuilder, meteor banner, impact VFX, brighter lighting
 - `2026-12-08 02:48 UTC` **qa** · meteor-heist: stylua --check ok, lune tests 20 passed, rojo build ok; selene could not run (no network for std lib)
 - `2026-12-08 02:48 UTC` **security-reviewer** · meteor-heist: 4 findings (0 critical/high), all fixed: crack failure cleanup, instant-crack arm delay, hold tolerance, stale warnings
@@ -41,6 +42,7 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## Recent decisions
 
+- R6 **approved** · meteor-heist · Playtest session 3: Approved in the Agent Hub
 - R3 **approved** · meteor-heist · Playtest session 2: Approved in the Agent Hub
 - R2 **approved** · meteor-heist · Playtest session 1: Approved in the Agent Hub
 - R1 **approved** · meteor-heist · Playtest session 0: Approved in the Agent Hub. Playtest run in Studio: all 3 steps behaved as expected.
