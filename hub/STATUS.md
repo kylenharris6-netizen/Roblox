@@ -1,26 +1,25 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 02:43 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 03:35 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (2)
+## Needs you (0)
 
-| ID | Game | From | Item | Detail |
-|---|---|---|---|---|
-| R6 | ragdoll-relay | design-lead | Approve bible | games/ragdoll-relay/docs/bible.md |
-| R7 | long-haul | design-lead | Approve bible | games/long-haul/docs/bible.md |
-
-Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
+All clear.
 
 ## Games
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
 | [Meteor Heist](../games/meteor-heist) | build | 3/11 | not set | not set |
-| [Ragdoll Relay](../games/ragdoll-relay) | design | 0/11 | not set | not set |
-| [Long Haul](../games/long-haul) | design | 0/11 | not set | not set |
+| [Ragdoll Relay](../games/ragdoll-relay) | build | 0/11 | not set | not set |
+| [Long Haul](../games/long-haul) | build | 0/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 03:35 UTC` **lead** · long-haul: Bible approved (R7); stage -> build
+- `2026-12-08 03:35 UTC` **lead** · ragdoll-relay: Bible approved (R6); stage -> build
+- `2026-12-08 03:35 UTC` **you** · long-haul: approved R7 (Approve bible)
+- `2026-12-08 03:35 UTC` **you** · ragdoll-relay: approved R6 (Approve bible)
 - `2026-12-08 02:43 UTC` **lead** · long-haul: Pitch approved; game scaffolded, bible v1 written
 - `2026-12-08 02:43 UTC` **lead** · ragdoll-relay: Pitch approved; game scaffolded, bible v1 written
 - `2026-12-08 02:41 UTC` **lead** · long-haul: Created Long Haul
@@ -45,6 +44,8 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 ## Recent decisions
 
+- R7 **approved** · long-haul · Approve bible: Approved in the Agent Hub
+- R6 **approved** · ragdoll-relay · Approve bible: Approved in the Agent Hub
 - R5 **approved** · studio · Pitch: Long Haul Co-op: Approved in the Agent Hub
 - R4 **approved** · studio · Pitch: Ragdoll Relay: Approved in the Agent Hub
 - R3 **approved** · meteor-heist · Playtest session 2: Approved in the Agent Hub

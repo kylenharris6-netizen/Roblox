@@ -15,7 +15,7 @@
       "id": "ragdoll-relay",
       "name": "Ragdoll Relay",
       "path": "games/ragdoll-relay",
-      "stage": "design",
+      "stage": "build",
       "session": 0,
       "sessions": 11,
       "universe_id": null,
@@ -26,7 +26,7 @@
       "id": "long-haul",
       "name": "Long Haul",
       "path": "games/long-haul",
-      "stage": "design",
+      "stage": "build",
       "session": 0,
       "sessions": 11,
       "universe_id": null,
@@ -160,6 +160,30 @@
       "game": "long-haul",
       "agent": "lead",
       "text": "Pitch approved; game scaffolded, bible v1 written"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "ragdoll-relay",
+      "agent": "you",
+      "text": "approved R6 (Approve bible)"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "long-haul",
+      "agent": "you",
+      "text": "approved R7 (Approve bible)"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "ragdoll-relay",
+      "agent": "lead",
+      "text": "Bible approved (R6); stage -> build"
+    },
+    {
+      "ts": "2026-12-08 03:35 UTC",
+      "game": "long-haul",
+      "agent": "lead",
+      "text": "Bible approved (R7); stage -> build"
     }
   ],
   "review": [
@@ -225,8 +249,9 @@
       "agent": "design-lead",
       "title": "Approve bible",
       "detail": "games/ragdoll-relay/docs/bible.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 03:35 UTC"
     },
     {
       "id": "R7",
@@ -235,8 +260,9 @@
       "agent": "design-lead",
       "title": "Approve bible",
       "detail": "games/long-haul/docs/bible.md",
-      "status": "waiting",
-      "note": ""
+      "status": "approved",
+      "note": "Approved in the Agent Hub",
+      "decided": "2026-12-08 03:35 UTC"
     }
   ],
   "next_review_id": 8
