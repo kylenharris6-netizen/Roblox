@@ -1,19 +1,26 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 00:28 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 00:40 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (0)
+## Needs you (1)
 
-All clear.
+| ID | Game | From | Item | Detail |
+|---|---|---|---|---|
+| R3 | wobble-freight | design-lead | Approve bible | games/wobble-freight/docs/bible.md. Check additions: Gems currency, Grand Order hourly goal, ClipService, 749 R$ crate Rare guarantee; prices are first-draft until session 10 |
+
+Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
 ## Games
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
 | [Meteor Heist](../games/meteor-heist) | build | 2/11 | not set | not set |
+| [Wobble Freight](../games/wobble-freight) | design | 0/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 00:40 UTC` **lead** · wobble-freight: Created Wobble Freight (co-op ragdoll delivery) from /new-game; bible v1 and roadmap written, R3 waiting for approval
+- `2026-12-08 00:38 UTC` **lead** · wobble-freight: Created Wobble Freight
 - `2026-12-08 00:28 UTC` **you** · meteor-heist: approved R2 (Playtest session 1)
 - `2026-12-07 23:58 UTC` **lead** · meteor-heist: R1 (session 0 playtest) approved. Session 1 is built; its playtest R2 is waiting.
 - `2026-12-07 23:58 UTC` **you** · meteor-heist: approved R1 (Playtest session 0)

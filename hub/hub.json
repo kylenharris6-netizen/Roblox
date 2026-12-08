@@ -10,6 +10,17 @@
       "universe_id": null,
       "test_place_id": null,
       "live_place_id": null
+    },
+    {
+      "id": "wobble-freight",
+      "name": "Wobble Freight",
+      "path": "games/wobble-freight",
+      "stage": "design",
+      "session": 0,
+      "sessions": 11,
+      "universe_id": null,
+      "test_place_id": null,
+      "live_place_id": null
     }
   ],
   "events": [
@@ -78,6 +89,18 @@
       "game": "meteor-heist",
       "agent": "you",
       "text": "approved R2 (Playtest session 1)"
+    },
+    {
+      "ts": "2026-12-08 00:38 UTC",
+      "game": "wobble-freight",
+      "agent": "lead",
+      "text": "Created Wobble Freight"
+    },
+    {
+      "ts": "2026-12-08 00:40 UTC",
+      "game": "wobble-freight",
+      "agent": "lead",
+      "text": "Created Wobble Freight (co-op ragdoll delivery) from /new-game; bible v1 and roadmap written, R3 waiting for approval"
     }
   ],
   "review": [
@@ -102,7 +125,17 @@
       "status": "approved",
       "note": "Approved in the Agent Hub",
       "decided": "2026-12-08 00:28 UTC"
+    },
+    {
+      "id": "R3",
+      "ts": "2026-12-08 00:40 UTC",
+      "game": "wobble-freight",
+      "agent": "design-lead",
+      "title": "Approve bible",
+      "detail": "games/wobble-freight/docs/bible.md. Check additions: Gems currency, Grand Order hourly goal, ClipService, 749 R$ crate Rare guarantee; prices are first-draft until session 10",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 3
+  "next_review_id": 4
 }
