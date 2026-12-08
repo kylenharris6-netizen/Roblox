@@ -88,7 +88,11 @@ local function pickLanding(): Vector3?
 		return nil
 	end
 	local origin = zone.Position
-		+ Vector3.new(rng:NextNumber(-ZONE_JITTER_STUDS, ZONE_JITTER_STUDS), 0, rng:NextNumber(-ZONE_JITTER_STUDS, ZONE_JITTER_STUDS))
+		+ Vector3.new(
+			rng:NextNumber(-ZONE_JITTER_STUDS, ZONE_JITTER_STUDS),
+			0,
+			rng:NextNumber(-ZONE_JITTER_STUDS, ZONE_JITTER_STUDS)
+		)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = { zone }
@@ -121,12 +125,22 @@ end
 local function buildMarker(position: Vector3, color: Color3, lifetime: number): Model
 	local marker = Instance.new("Model")
 	marker.Name = "LandingMarker"
-	local ring = addNeonPart(marker, Vector3.new(0.4, 26, 26), CFrame.new(position + Vector3.new(0, 0.3, 0)) * CFrame.Angles(0, 0, math.pi / 2), color, 0.35)
+	local ring = addNeonPart(
+		marker,
+		Vector3.new(0.4, 26, 26),
+		CFrame.new(position + Vector3.new(0, 0.3, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+		color,
+		0.35
+	)
 	ring.Shape = Enum.PartType.Cylinder
 	addNeonPart(marker, Vector3.new(2, 140, 2), CFrame.new(position + Vector3.new(0, 70, 0)), color, 0.7)
 	marker.PrimaryPart = ring
 	marker.Parent = getField()
-	TweenService:Create(ring, TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Transparency = 0.8 }):Play()
+	TweenService:Create(
+		ring,
+		TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+		{ Transparency = 0.8 }
+	):Play()
 	Debris:AddItem(marker, lifetime + 5)
 	return marker
 end
@@ -157,7 +171,13 @@ local function burst(position: Vector3, color: Color3, count: number, speed: num
 end
 
 local function shockwave(position: Vector3, color: Color3, radius: number)
-	local ring = addNeonPart(getField(), Vector3.new(0.5, 4, 4), CFrame.new(position + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.pi / 2), color, 0.2)
+	local ring = addNeonPart(
+		getField(),
+		Vector3.new(0.5, 4, 4),
+		CFrame.new(position + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+		color,
+		0.2
+	)
 	ring.Shape = Enum.PartType.Cylinder
 	local info = TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(ring, info, { Size = Vector3.new(0.5, radius * 2, radius * 2), Transparency = 1 }):Play()
@@ -177,7 +197,13 @@ local function impactEffects(position: Vector3, rarity: Rarities.Rarity)
 	burst(position + Vector3.new(0, 2, 0), rarity.Color, 60 + rarity.Order * 15, 40 * scale, 3 * scale)
 	burst(position + Vector3.new(0, 2, 0), Color3.fromRGB(255, 200, 120), 30, 25, 2)
 	-- Scorch mark under the rock.
-	local scorch = addNeonPart(getField(), Vector3.new(0.2, 14 * scale, 14 * scale), CFrame.new(position + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromRGB(30, 14, 40), 0.1)
+	local scorch = addNeonPart(
+		getField(),
+		Vector3.new(0.2, 14 * scale, 14 * scale),
+		CFrame.new(position + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+		Color3.fromRGB(30, 14, 40),
+		0.1
+	)
 	scorch.Shape = Enum.PartType.Cylinder
 	scorch.Material = Enum.Material.Slate
 	Debris:AddItem(scorch, Tuning.Meteor.DespawnSeconds + 5)
@@ -209,7 +235,13 @@ local function makeRock(rarity: Rarities.Rarity, position: CFrame): (Model, Part
 
 	-- Glowing cracks in the rarity colour: thin neon bars welded across the rock.
 	for i = 1, 3 do
-		local crack = addNeonPart(model, Vector3.new(0.35, diameter * 0.95, 0.35), position * CFrame.Angles(math.rad(70 * i), math.rad(40 * i), math.rad(25 * i)), rarity.Color, 0)
+		local crack = addNeonPart(
+			model,
+			Vector3.new(0.35, diameter * 0.95, 0.35),
+			position * CFrame.Angles(math.rad(70 * i), math.rad(40 * i), math.rad(25 * i)),
+			rarity.Color,
+			0
+		)
 		crack.Name = `Crack{i}`
 		local joint = Instance.new("WeldConstraint")
 		joint.Part0 = rock
@@ -255,7 +287,11 @@ local function spawnCore(meteor: Meteor, player: Player)
 	local rockPosition = meteor.Rock.Position
 	local color = rarity.Color
 
-	local coreModel = CoreBuilder.build(core.Id, mutation, CFrame.new(rockPosition + Vector3.new(0, core.Recipe.Size / 2 + CORE_HOVER_STUDS, 0)))
+	local coreModel = CoreBuilder.build(
+		core.Id,
+		mutation,
+		CFrame.new(rockPosition + Vector3.new(0, core.Recipe.Size / 2 + CORE_HOVER_STUDS, 0))
+	)
 	coreModel.Name = "FieldCore"
 	CollectionService:AddTag(coreModel, "FieldCore")
 	coreModel.Parent = getField()
@@ -271,7 +307,11 @@ local function spawnCore(meteor: Meteor, player: Player)
 		data.Stats.MeteorsCracked += 1
 	end)
 	if rarity.Announce then
-		Net.fireAllClients("Announcement", MeteorText.announce(player.DisplayName, core.Name, meteor.Rarity, mutation), color)
+		Net.fireAllClients(
+			"Announcement",
+			MeteorText.announce(player.DisplayName, core.Name, meteor.Rarity, mutation),
+			color
+		)
 	end
 	print(`MeteorService: {player.Name} cracked a {meteor.Rarity} meteor into {core.Name} ({mutation})`)
 end
@@ -350,7 +390,14 @@ local function landMeteor(rarity: Rarities.Rarity, position: Vector3)
 	local model, rock = makeRock(rarity, CFrame.new(position + Vector3.new(0, rockDiameter(rarity) / 2, 0)))
 	model.Parent = getField()
 	CollectionService:AddTag(model, METEOR_TAG)
-	local meteor: Meteor = { Model = model, Rock = rock, Rarity = rarity.Name, Cracked = false, ArmedAt = os.clock() + ARM_DELAY_SECONDS, Holds = {} }
+	local meteor: Meteor = {
+		Model = model,
+		Rock = rock,
+		Rarity = rarity.Name,
+		Cracked = false,
+		ArmedAt = os.clock() + ARM_DELAY_SECONDS,
+		Holds = {},
+	}
 	meteors[model] = meteor
 	activeCount += 1
 	addCrackPrompt(meteor, rarity)
@@ -374,14 +421,19 @@ function MeteorService.spawnNow(rarityName: string?, warningSeconds: number?, ma
 	end
 	local name = rarityName
 	if name == nil then
-		name = WeightedRandom.rollRarity(rng, if major == false then { LowTierBias = Tuning.Meteor.MinorCommonBias } else nil)
+		name = WeightedRandom.rollRarity(
+			rng,
+			if major == false then { LowTierBias = Tuning.Meteor.MinorCommonBias } else nil
+		)
 	end
 	local rarity = Rarities.get(name :: string)
 	local isMajor = if major == nil then true else major
-	local warnFor = warningSeconds or (if isMajor then Tuning.Meteor.MajorWarningSeconds else Tuning.Meteor.MinorWarningSeconds)
+	local warnFor = warningSeconds
+		or (if isMajor then Tuning.Meteor.MajorWarningSeconds else Tuning.Meteor.MinorWarningSeconds)
 	local id = newId()
 	local landingTime = workspace:GetServerTimeNow() + warnFor
-	local warning: Warning = { Id = id, Rarity = rarity.Name, Major = isMajor, LandingTime = landingTime, Position = landing }
+	local warning: Warning =
+		{ Id = id, Rarity = rarity.Name, Major = isMajor, LandingTime = landingTime, Position = landing }
 	warnings[id] = warning
 	Net.fireAllClients("MeteorWarning", id, rarity.Name, isMajor, landingTime, landing)
 	local marker = buildMarker(landing, rarity.Color, warnFor)
@@ -394,7 +446,8 @@ function MeteorService.spawnNow(rarityName: string?, warningSeconds: number?, ma
 		task.wait(warnFor - fall)
 		-- The falling rock: a glowing ball that tweens from the sky onto the marker.
 		local diameter = rockDiameter(rarity)
-		local fallingModel, fallingRock = makeRock(rarity, CFrame.new(landing + Vector3.new(0, Tuning.Meteor.SkyHeight, 0)))
+		local fallingModel, fallingRock =
+			makeRock(rarity, CFrame.new(landing + Vector3.new(0, Tuning.Meteor.SkyHeight, 0)))
 		fallingModel.Name = "FallingMeteor"
 		fallingModel.Parent = getField()
 		local trail = Instance.new("ParticleEmitter")
@@ -403,7 +456,8 @@ function MeteorService.spawnNow(rarityName: string?, warningSeconds: number?, ma
 		trail.Rate = 80
 		trail.Lifetime = NumberRange.new(0.5, 1)
 		trail.Speed = NumberRange.new(2, 6)
-		trail.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, diameter * 0.6), NumberSequenceKeypoint.new(1, 0) })
+		trail.Size =
+			NumberSequence.new({ NumberSequenceKeypoint.new(0, diameter * 0.6), NumberSequenceKeypoint.new(1, 0) })
 		trail.Transparency = NumberSequence.new(0.1, 1)
 		trail.Parent = fallingRock
 		TweenService:Create(fallingRock, TweenInfo.new(fall, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
@@ -420,7 +474,15 @@ end
 
 local function sendSync(player: Player)
 	for _, warning in warnings do
-		Net.fireClient("MeteorWarning", player, warning.Id, warning.Rarity, warning.Major, warning.LandingTime, warning.Position)
+		Net.fireClient(
+			"MeteorWarning",
+			player,
+			warning.Id,
+			warning.Rarity,
+			warning.Major,
+			warning.LandingTime,
+			warning.Position
+		)
 	end
 end
 

@@ -23,8 +23,20 @@ export type Product = {
 }
 
 local passes: { Pass } = {
-	{ Key = "DoubleStardust", Name = "2x Stardust", Id = 0, PriceRobux = 399, Description = "Double all Stardust income." },
-	{ Key = "DoubleLuck", Name = "2x Meteor Luck", Id = 0, PriceRobux = 299, Description = "Double luck on every meteor." },
+	{
+		Key = "DoubleStardust",
+		Name = "2x Stardust",
+		Id = 0,
+		PriceRobux = 399,
+		Description = "Double all Stardust income.",
+	},
+	{
+		Key = "DoubleLuck",
+		Name = "2x Meteor Luck",
+		Id = 0,
+		PriceRobux = 299,
+		Description = "Double luck on every meteor.",
+	},
 	{
 		Key = "VIP",
 		Name = "VIP",

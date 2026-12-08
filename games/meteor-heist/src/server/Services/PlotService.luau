@@ -14,6 +14,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Tuning = require(Shared:WaitForChild("Config"):WaitForChild("Tuning"))
 local MapLayout = require(Shared.Config:WaitForChild("MapLayout"))
 local Format = require(Shared:WaitForChild("Util"):WaitForChild("Format"))
+local CarryMath = require(Shared.Util:WaitForChild("CarryMath"))
+local Signal = require(Shared.Util:WaitForChild("Signal"))
+local CoreBuilder = require(Shared:WaitForChild("CoreBuilder"))
 
 local MAX_POOL = 1e300
 
@@ -29,6 +32,8 @@ type PlotState = {
 	prompt: ProximityPrompt,
 	barrier: BasePart,
 	pedestals: { BasePart },
+	-- The Core models shown above occupied pedestals, by slot.
+	displays: { [number]: Model },
 	-- Bumped whenever the Lock state changes or the base changes hands, so stale timers do nothing.
 	lockToken: number,
 	characterConnections: { RBXScriptConnection },
@@ -43,6 +48,8 @@ local lockReadyByUser: { [number]: number } = {}
 
 local PlotService = {
 	Priority = 10,
+	-- Fires (plotModel) whenever a base is assigned, released, or its pedestals change.
+	Changed = Signal.new(),
 }
 
 local function isFinitePositive(value: unknown): boolean
@@ -90,6 +97,7 @@ local function loadPlot(model: Model): PlotState
 		prompt = requirePart(lockButton, { "LockPrompt" }) :: ProximityPrompt,
 		barrier = requirePart(model, { "LockBarrier" }) :: BasePart,
 		pedestals = pedestals,
+		displays = {},
 		lockToken = 0,
 		characterConnections = {},
 	}
@@ -118,11 +126,36 @@ local function showPedestals(plot: PlotState, unlocked: number)
 	plot.model:SetAttribute("PedestalCount", unlocked)
 end
 
+local function clearDisplays(plot: PlotState)
+	for slot, model in plot.displays do
+		model:Destroy()
+		plot.displays[slot] = nil
+	end
+end
+
+-- Shows each placed Core hovering above its pedestal, and mirrors it onto the pedestal part's attributes.
 local function showPlacedCores(plot: PlotState, data: DataService.Data)
 	for slot, part in plot.pedestals do
 		local entry = data.Pedestals[tostring(slot)]
 		part:SetAttribute("CoreId", if entry then entry.CoreId else nil)
 		part:SetAttribute("Mutation", if entry then entry.Mutation else nil)
+		local shown = plot.displays[slot]
+		local wanted = entry ~= nil and part:GetAttribute("Unlocked") == true
+		local shownId = if shown then shown:GetAttribute("CoreId") else nil
+		local shownMutation = if shown then shown:GetAttribute("Mutation") else nil
+		if shown and (not wanted or entry == nil or shownId ~= entry.CoreId or shownMutation ~= entry.Mutation) then
+			shown:Destroy()
+			plot.displays[slot] = nil
+			shown = nil
+		end
+		if wanted and entry and shown == nil then
+			local core = CoreBuilder.build(entry.CoreId, entry.Mutation)
+			local lift = part.Size.Y / 2 + Tuning.Plot.DisplayHoverStuds
+			core.Name = `Display{slot}`
+			core:PivotTo(CFrame.new(part.Position + Vector3.new(0, lift, 0)))
+			core.Parent = plot.model
+			plot.displays[slot] = core
+		end
 	end
 end
 
@@ -302,7 +335,12 @@ local function assignPlot(player: Player, data: DataService.Data)
 	showPedestals(plot, MapLayout.pedestalCount(data.Rebirths, false))
 	showPlacedCores(plot, data)
 	showPool(plot, pools[player] or 0)
+	plot.model:SetAttribute(
+		"ProtectedUntil",
+		workspace:GetServerTimeNow() + CarryMath.protectionRemaining(data.Stats.PlaySeconds)
+	)
 	watchCharacter(plot, player)
+	PlotService.Changed:Fire(plot.model)
 end
 
 local function releasePlot(player: Player)
@@ -330,6 +368,9 @@ local function releasePlot(player: Player)
 		part:SetAttribute("CoreId", nil)
 		part:SetAttribute("Mutation", nil)
 	end
+	clearDisplays(plot)
+	plot.model:SetAttribute("ProtectedUntil", 0)
+	PlotService.Changed:Fire(plot.model)
 end
 
 -- Public API ---------------------------------------------------------------------------------
@@ -345,6 +386,64 @@ function PlotService.getPedestalPart(player: Player, slot: number): BasePart?
 		return nil
 	end
 	return plot.pedestals[slot]
+end
+
+-- The owner of the base that `model` is, or nil for a free base or a model that is not a base.
+function PlotService.getPlotOwner(model: Instance): Player?
+	for _, plot in plots do
+		if plot.model == model then
+			return plot.owner
+		end
+	end
+	return nil
+end
+
+export type PedestalRef = {
+	Part: BasePart,
+	Slot: number,
+	Plot: Model,
+}
+
+-- Every pedestal of every base (20 per base), used to attach the place and steal prompts once.
+function PlotService.listPedestals(): { PedestalRef }
+	local list: { PedestalRef } = {}
+	for _, plot in plots do
+		for slot, part in plot.pedestals do
+			table.insert(list, { Part = part, Slot = slot, Plot = plot.model })
+		end
+	end
+	return list
+end
+
+-- Re-reads the owner's saved pedestals and updates the attributes and the Core models above them.
+function PlotService.refreshPedestals(player: Player)
+	local plot = plotByPlayer[player]
+	local data = DataService.getData(player)
+	if plot == nil or data == nil then
+		return
+	end
+	showPlacedCores(plot, data)
+	PlotService.Changed:Fire(plot.model)
+end
+
+-- Why `owner`'s base cannot be raided right now, or nil when it can. Checked on the server at the moment of a steal.
+function PlotService.raidBlockReason(owner: Player): string?
+	local plot = plotByPlayer[owner]
+	if plot == nil then
+		return "That base has no owner in this server."
+	end
+	local lockedUntil = plot.model:GetAttribute("LockedUntil")
+	if type(lockedUntil) == "number" and lockedUntil > workspace:GetServerTimeNow() then
+		return "That base is locked."
+	end
+	local data = DataService.getData(owner)
+	if data == nil then
+		return "That base is not ready yet."
+	end
+	if CarryMath.protectionRemaining(data.Stats.PlaySeconds) > 0 then
+		return "That player is a new player and is protected."
+	end
+	return nil
 end
 
 -- Income goes into an uncollected pool; the player collects it on the collector pad.
@@ -392,7 +491,11 @@ local function ejectIntruders()
 				local root = character and character:FindFirstChild("HumanoidRootPart")
 				if character and player ~= plot.owner and root and root:IsA("BasePart") then
 					local offset = frame:PointToObjectSpace(root.Position)
-					if math.abs(offset.X) <= half and math.abs(offset.Z) <= half and offset.Y <= Tuning.Plot.WallHeight + 10 then
+					if
+						math.abs(offset.X) <= half
+						and math.abs(offset.Z) <= half
+						and offset.Y <= Tuning.Plot.WallHeight + 10
+					then
 						local lobby = findLobby()
 						if lobby and lobby:IsA("BasePart") then
 							character:PivotTo(lobby.CFrame + Vector3.new(0, 4, 0))

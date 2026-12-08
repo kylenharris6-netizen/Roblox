@@ -5,7 +5,7 @@
       "name": "Meteor Heist",
       "path": "games/meteor-heist",
       "stage": "build",
-      "session": 4,
+      "session": 5,
       "sessions": 11,
       "universe_id": null,
       "test_place_id": null,
@@ -132,6 +132,18 @@
       "game": "meteor-heist",
       "agent": "lead",
       "text": "Playtest session 3 approved (R6)"
+    },
+    {
+      "ts": "2026-12-08 03:46 UTC",
+      "game": "meteor-heist",
+      "agent": "security-reviewer",
+      "text": "Session 4 review: 0 critical, 0 high; 2 medium fixed (hold reuse, claimed-table leak)"
+    },
+    {
+      "ts": "2026-12-08 03:46 UTC",
+      "game": "meteor-heist",
+      "agent": "lead",
+      "text": "Session 4 built: CarryService, CombatService (Tackle, ragdoll), RaidService (place, steal), pedestal Core displays, new-player protection, conflict HUD; playtest queued (R8)"
     }
   ],
   "review": [
@@ -198,7 +210,17 @@
       "status": "approved",
       "note": "Approved in the Agent Hub",
       "decided": "2026-12-08 03:35 UTC"
+    },
+    {
+      "id": "R8",
+      "ts": "2026-12-08 03:46 UTC",
+      "game": "meteor-heist",
+      "agent": "qa",
+      "title": "Playtest session 4",
+      "detail": "games/meteor-heist/docs/playtest-s4.md",
+      "status": "waiting",
+      "note": ""
     }
   ],
-  "next_review_id": 7
+  "next_review_id": 9
 }

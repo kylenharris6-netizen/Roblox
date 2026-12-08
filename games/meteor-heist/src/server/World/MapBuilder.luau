@@ -64,7 +64,14 @@ function MapBuilder.ensureCollisionGroups()
 	end
 end
 
-local function makePart(name: string, size: Vector3, cframe: CFrame, color: Color3, material: Enum.Material, parent: Instance): Part
+local function makePart(
+	name: string,
+	size: Vector3,
+	cframe: CFrame,
+	color: Color3,
+	material: Enum.Material,
+	parent: Instance
+): Part
 	local part = Instance.new("Part")
 	part.Name = name
 	part.Size = size
@@ -173,7 +180,8 @@ local function buildCrystals(parent: Instance)
 		local radius = rng:NextNumber(map.CraterBallRadius, map.RingRadius - Tuning.Plot.Size)
 		local height = rng:NextNumber(4, 11)
 		local width = rng:NextNumber(1.5, 3)
-		local lean = CFrame.Angles(rng:NextNumber(-0.25, 0.25), rng:NextNumber(0, 2 * math.pi), rng:NextNumber(-0.25, 0.25))
+		local lean =
+			CFrame.Angles(rng:NextNumber(-0.25, 0.25), rng:NextNumber(0, 2 * math.pi), rng:NextNumber(-0.25, 0.25))
 		local position = Vector3.new(math.cos(angle) * radius, height / 2 - 0.5, math.sin(angle) * radius)
 		local crystal = makePart(
 			`Crystal{i}`,
@@ -233,7 +241,14 @@ local function buildPlot(index: number, parent: Instance)
 		return origin * CFrame.new(localX, localY, localZ)
 	end
 
-	local floor = makePart("Floor", Vector3.new(size, FLOOR_THICKNESS, size), at(0, FLOOR_THICKNESS / 2, 0), PALETTE.Floor, Enum.Material.Slate, model)
+	local floor = makePart(
+		"Floor",
+		Vector3.new(size, FLOOR_THICKNESS, size),
+		at(0, FLOOR_THICKNESS / 2, 0),
+		PALETTE.Floor,
+		Enum.Material.Slate,
+		model
+	)
 	model.PrimaryPart = floor
 
 	-- Back and side walls. The front (toward the Crater Field) stays open and is closed only by the Lock barrier.
@@ -241,11 +256,25 @@ local function buildPlot(index: number, parent: Instance)
 	makePart("WallBack", Vector3.new(size, wall, 1), at(0, wall / 2, half), PALETTE.Wall, Enum.Material.Metal, model)
 	makePart("WallLeft", Vector3.new(1, wall, size), at(-half, wall / 2, 0), PALETTE.Wall, Enum.Material.Metal, model)
 	makePart("WallRight", Vector3.new(1, wall, size), at(half, wall / 2, 0), PALETTE.Wall, Enum.Material.Metal, model)
-	local trim = makePart("FrontTrim", Vector3.new(size, 0.4, 0.8), at(0, FLOOR_THICKNESS + 0.2, -half + 0.4), PALETTE.Trim, Enum.Material.Neon, model)
+	local trim = makePart(
+		"FrontTrim",
+		Vector3.new(size, 0.4, 0.8),
+		at(0, FLOOR_THICKNESS + 0.2, -half + 0.4),
+		PALETTE.Trim,
+		Enum.Material.Neon,
+		model
+	)
 	trim.CanCollide = false
 
 	-- Owner sign above the back wall.
-	local sign = makePart("Sign", Vector3.new(14, 4, 0.5), at(0, wall + 2, half), PALETTE.Wall, Enum.Material.SmoothPlastic, model)
+	local sign = makePart(
+		"Sign",
+		Vector3.new(14, 4, 0.5),
+		at(0, wall + 2, half),
+		PALETTE.Wall,
+		Enum.Material.SmoothPlastic,
+		model
+	)
 	sign.CanCollide = false
 	sign.CanQuery = false
 	addLabel(sign, "OwnerLabel", "Free Base", Vector3.new(0, 0, -1), Color3.fromRGB(255, 255, 255))

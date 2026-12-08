@@ -158,15 +158,18 @@ function MeteorController.Init() end
 
 function MeteorController.Start()
 	buildGui()
-	Net.onClientEvent("MeteorWarning", function(id: unknown, rarityName: unknown, _major: unknown, landingTime: unknown, _position: unknown)
-		if typeof(id) ~= "number" or typeof(rarityName) ~= "string" or typeof(landingTime) ~= "number" then
-			return
+	Net.onClientEvent(
+		"MeteorWarning",
+		function(id: unknown, rarityName: unknown, _major: unknown, landingTime: unknown, _position: unknown)
+			if typeof(id) ~= "number" or typeof(rarityName) ~= "string" or typeof(landingTime) ~= "number" then
+				return
+			end
+			if not Rarities.ByName[rarityName] then
+				return
+			end
+			active[id] = { Id = id, Rarity = rarityName, LandingTime = landingTime }
 		end
-		if not Rarities.ByName[rarityName] then
-			return
-		end
-		active[id] = { Id = id, Rarity = rarityName, LandingTime = landingTime }
-	end)
+	)
 	Net.onClientEvent("MeteorImpact", function(position: unknown, _rarityName: unknown)
 		impactUntil = os.clock() + IMPACT_TEXT_SECONDS
 		if typeof(position) == "Vector3" then

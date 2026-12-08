@@ -1,13 +1,14 @@
 # Studio Dashboard
 
-_Generated 2026-12-08 03:35 UTC by `hub/tools/hub.py render`. Do not edit by hand._
+_Generated 2026-12-08 03:46 UTC by `hub/tools/hub.py render`. Do not edit by hand._
 
-## Needs you (2)
+## Needs you (3)
 
 | ID | Game | From | Item | Detail |
 |---|---|---|---|---|
 | R4 | studio | researcher | Pitch: Ragdoll Relay | Team relay ragdoll party game, 90s rounds, clip-worthy physics, cosmetics monetization |
 | R5 | studio | researcher | Pitch: Long Haul Co-op | Co-op escape journey on a vehicle through escalating hazards, persistent upgrades |
+| R8 | meteor-heist | qa | Playtest session 4 | games/meteor-heist/docs/playtest-s4.md |
 
 Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/review`.
 
@@ -15,10 +16,12 @@ Tell the Lead `approve R<n>`, `changes R<n>: <what>` or `reject R<n>`, or run `/
 
 | Game | Stage | Session | Test place | Live place |
 |---|---|---|---|---|
-| [Meteor Heist](../games/meteor-heist) | build | 4/11 | not set | not set |
+| [Meteor Heist](../games/meteor-heist) | build | 5/11 | not set | not set |
 
 ## What's happening
 
+- `2026-12-08 03:46 UTC` **lead** · meteor-heist: Session 4 built: CarryService, CombatService (Tackle, ragdoll), RaidService (place, steal), pedestal Core displays, new-player protection, conflict HUD; playtest queued (R8)
+- `2026-12-08 03:46 UTC` **security-reviewer** · meteor-heist: Session 4 review: 0 critical, 0 high; 2 medium fixed (hold reuse, claimed-table leak)
 - `2026-12-08 03:35 UTC` **lead** · meteor-heist: Playtest session 3 approved (R6)
 - `2026-12-08 03:35 UTC` **you** · meteor-heist: approved R6 (Playtest session 3)
 - `2026-12-08 02:48 UTC` **lead** · meteor-heist: Session 3 built: MeteorService, CoreBuilder, meteor banner, impact VFX, brighter lighting

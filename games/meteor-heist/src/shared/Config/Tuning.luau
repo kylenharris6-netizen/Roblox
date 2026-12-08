@@ -45,12 +45,28 @@ local Tuning = {
 		DropPickupDelaySeconds = 0.75,
 		-- A dropped Core nobody picks up returns to the field as a meteor after this many seconds.
 		DropDespawnSeconds = 45,
+		-- Server-side distance limits (studs) for picking up a Core from the field.
+		PickupMaxDistance = 14,
+		-- The Core hovers this far above the carrier's root part (plus half its size).
+		HeadClearanceStuds = 2.5,
+		-- A Core dropped on the ground hovers this far above the floor (plus half its size).
+		DropHoverStuds = 3,
+		-- Height of the light pillar that marks a dropped Core.
+		DropBeaconHeight = 90,
 	},
 	Tackle = {
 		WindupSeconds = 1.5,
 		RangeStuds = 8,
 		RagdollSeconds = 2,
 		CooldownSeconds = 6,
+		-- The tackler moves at this fraction of normal speed while winding up.
+		WindupSpeedFactor = 0.5,
+		-- Extra reach (studs) to forgive latency and movement during the wind-up.
+		LeewayStuds = 1.5,
+		-- Minimum dot product between the tackler's facing and the direction to the target (1 = dead ahead).
+		MinFacingDot = 0,
+		-- Studs per second of knock-back applied to the target when it ragdolls.
+		KnockbackSpeed = 40,
 	},
 	Base = {
 		LockSeconds = 60,
@@ -60,6 +76,13 @@ local Tuning = {
 		StartingPedestals = 4,
 		MaxPedestals = 20,
 		StealHoldSeconds = 2,
+		-- Server-side distance limits (studs) for placing a Core on, or stealing one from, a pedestal.
+		PlaceMaxDistance = 14,
+		StealMaxDistance = 14,
+		PlaceHoldSeconds = 0.3,
+		-- A hold counts only when it lasted this share of the required time (network jitter).
+		HoldTolerance = 0.97,
+		-- Protection is measured in seconds actually played, so rejoining does not restart it.
 	},
 	Map = {
 		-- Terrain disc and the central Crater Field (a spherical bowl carved into the disc).
@@ -83,6 +106,8 @@ local Tuning = {
 		WallHeight = 14,
 		PedestalColumns = 5,
 		PedestalSpacing = 8,
+		-- A placed Core hovers this far above its pedestal's top face (plus half its size).
+		DisplayHoverStuds = 3,
 		-- The Lock recharge counts from the moment the lock ends (60 s locked, then 90 s until it can be used again).
 		LockPromptHoldSeconds = 0.3,
 		LockPromptDistance = 10,
